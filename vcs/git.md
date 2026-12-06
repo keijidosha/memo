@@ -194,7 +194,7 @@ SourceTree から接続する時に指定するURL
 * 保存先(PUSH先)リポジトリ側
   * リポジトリ用ディレクトを作成
     ```
-    mdir -p C:\Users\me\Documents\git\repos\hoge.git
+    mkdir -p C:\Users\me\Documents\git\repos\hoge.git
     ```
   * リポジトリ用ディレクトに移動
     ```
