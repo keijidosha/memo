@@ -150,6 +150,7 @@
       * [dnf](linux/dnf.md)
       * [yum](linux/yum.md)
     * [Oracle Linux 8.x](linux/oracle_linux_8.md)
+    * [Oracle Linux 9.x](linux/oracle_linux_9.md)
     * [RHEL](linux/rhel.md)
     * [Ubuntu](linux/ubuntu.md)
       * [apt/dpkg](linux/apt_dpkg.md)
