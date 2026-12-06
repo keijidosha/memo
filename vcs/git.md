@@ -190,7 +190,38 @@ SourceTree から接続する時に指定するURL
 
 あとは接続時に指定したローカルディレクトリにファイルを置いていって、コミット、プッシュする
 
-#### ブランチ
+### Windows でローカルにリポジトリを作成して、ローカルから PUSH する場合
+* 保存先(PUSH先)リポジトリ側
+  * リポジトリ用ディレクトを作成
+    ```
+    mdir -p C:\Users\me\Documents\git\repos\hoge.git
+    ```
+  * リポジトリ用ディレクトに移動
+    ```
+    cd C:\Users\me\Documents\git\repos\hoge.git
+    ```
+  * リポジトリ用に初期化
+    ```
+    git init --bare --shared
+    ```
+* 保存元(PUSH元)プロジェクト側
+  * PUSH するプロジェクトのディレクトリに移動
+    ```
+    cd C:\Users\me\Documents\git\projects\java\mypj\
+    ```
+  * Git 管理対象として初期化
+    ```
+    git init
+    ```
+  * Git リポジトリに追加
+    ```
+    git remote add origin C:\Users\me\Documents\git\repos\hoge.git
+    ```
+
+あとはコミット、プッシュする
+
+
+## ブランチ
 
 * ブランチの一覧を表示  
   * ローカルブランチの一覧  
