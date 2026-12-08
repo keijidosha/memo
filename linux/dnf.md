@@ -119,3 +119,13 @@
   ```
   sudo dnf update --advisory=ELSA-2026-90495 --setopt=install_weak_deps=False
   ```
+* RPM 名から更新履歴を確認
+  ```
+  sudo dnf updateinfo list --all nodejs
+  ```
+  ↑ 実行結果の左端に `i` が付いているのは、そのマシンにインストール済みの脆弱性対応
+    
+  (別の例) nodejs を含む勧告/メタデータを検索
+  ```
+  sudo dnf updateinfo list --security nodejs
+  ```
