@@ -75,3 +75,26 @@ $ subscription-manager unregister
   [あらためてEPELリポジトリの使い方をまとめてみた](https://qiita.com/yamada-hakase/items/fdf9c276b9cae51b3633)  
   [Getting Started with EPEL](https://docs.fedoraproject.org/en-US/epel/getting-started/)  
   
+
+## CVE(脆弱性対応)
+
+* 対象の yum リポジトリを特定のバージョンに固定(例: 9.6)
+  ```
+  sudo subscription-manager release --set=9.6
+  ```
+* 指定したバージョンに CVE の修正モジュールがリリースされているかを確認
+  ```
+  sudo dnf updateinfo info --cve CVE-2026-114938
+  ```
+  リリースされている場合は RHSA の番号が表示される。
+  ```
+         更新 ID: RHSA-2026:100567
+  ```
+* RHSA の番号を指定して修正された RPM をダウンロード
+  ```
+  sudo dnf upgrade --advisory=RHSA-2026:100567 --downloadonly --downloaddir=/tmp/eus-patch --setopt=install_weak_deps=False
+  ```
+* yum リポジトリに対して固定していたバージョンをリセット
+  ```
+  sudo subscription-manager release --unset
+  ```
