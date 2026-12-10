@@ -170,6 +170,7 @@
     * [grep](linux/grep.md)
     * [iptables](linux/iptables.md)
     * [journalctl](linux/journalctl.md)
+    * [ldd](linux/ldd.md)
     * [ln(リンク)](linux/ln.md)
     * [logrotate](linux/logrotate.md)
     * [lsコマンド](linux/ls.md)
