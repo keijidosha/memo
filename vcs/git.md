@@ -339,6 +339,11 @@ Mac で SSH 接続を許可するため、[システム環境設定] - [共有] 
 
 ### Windows
 
+* git add すると `LF will be replaced by CRLF the next time Git touches it` という警告が表示される。  
+  VSCode のように LF でも問題なく編集できていて、Linux/Mac 混在する開発環境では CR/LF への変換を無効にしておいてもよい。
+  ```
+  git config --global core.autocrlf false
+  ```
 * Windows 環境に git リポジトリを移行すると、スクリプト系のファイルでパーミッションの原因で差分表示ありと判断されてしまう。  
   (例)
   ```
