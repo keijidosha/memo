@@ -200,6 +200,15 @@
   ```
   fsutil fsinfo ntfsinfo D:
   ```
+* PowerShell からファイルのパスを指定して、デフォルトのアプリで開く。  
+  Mac の open に相当。
+  ```
+  Invoke-Item <path>
+  ```
+  または
+  ```
+  ii <path>
+  ```
 
 #### リンク
 
