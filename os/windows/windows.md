@@ -236,6 +236,28 @@
   ```
   Get-Command <command>
   ```
+* コマンドエイリアス(alias)
+  * 設定  
+    (例)  g を叩くと git コマンドを実行
+    ```
+    Set-Alias g git
+    ```
+    パラメーターありの例: gs を叩くと git status を実行
+    ```
+    function gs { git status @args }
+    ```
+    * コマンドによる設定はそのセッション限りなので、永続的に有効にする場合は $PROFILE に記述。
+      ```
+      notepad $PROFILE
+      ```
+  * 設定削除
+    ```
+    Remove-Alias g
+    ```
+  * 設定一覧表示
+    ```
+    Get-Alias
+    ```
 * 定期的にコマンド実行して監視(watch)
   ```
   while ($true) { date; <command>; Start-Sleep 300 }
