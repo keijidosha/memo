@@ -43,6 +43,11 @@
 | Win + . | 絵文字 |
 | Win + F1 | Windows ヘルプ ? |
 | Win + Ctrl + D  | 新しい仮想デスクトップ |
+| Win + Ctrl + O  | スクリーンキーボード |
+| Win + Ctrl + P  | 外付けディスクプレイ設定 |
+| Win + Ctrl + Q  | クイックアシスト |
+| Win + Ctrl + T  | 音声アクセス |
+| Win + Ctrl + V  | 音声出力設定 |
 | Win + Ctrl + F4 | 現在の仮想デスクトップを閉じる |
 | Win + Home | 他のウィンドウを最小化 |
 | Win + PrintScreen | デスクトップのスクリーンショット |
