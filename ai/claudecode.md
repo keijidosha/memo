@@ -11,6 +11,7 @@
 | /context | 現在のコンテキストの状況を表示 |
 | /cost | トークン使用量と費用を表示 |
 | /doctor | インストール状況を表示 |
+| /doctor prompt-audit | 指示書を今のモデルで不要な行がないかを点検 |
 | /effort | 思考の負荷さを設定 |
 | /help | ヘルプ |
 | /init | CLAUDE.md を初期化 |
