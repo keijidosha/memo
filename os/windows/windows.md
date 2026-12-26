@@ -431,7 +431,10 @@ nslookup の代わりに Resolve-DnsName を使用
   ```
 * 継続行  
   Unix系では「\」(バックスラッシュだが、Windows(PowerShell)では「`」(バッククォート)
-
+* 電源管理のレポートを HTML で作成(スリープ、スタンバイ状態など)
+  ```
+  powercfg /sleepstudy /output "$env:USERPROFILE\sleepstudy.html"
+  ```
 
 ## robocopy
 
