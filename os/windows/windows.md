@@ -524,6 +524,117 @@ nslookup の代わりに Resolve-DnsName を使用
   ```
   Format-Volume -DriveLetter X -FileSystem ReFS -NewFileSystemLabel "XXX-ReFS" -Full -Force
   ```
+* Dev Drive(ReFS)の容量を拡張
+  * Dev Drive 用 VHD のパスを取得
+    ```
+    $vhd = (Get-Partition -DriveLetter X | Get-Disk).Location
+    ```
+  * 取得した Dev Drive 用 VHD のパスを表示
+    ```
+    $vhd
+    ```
+    結果
+    ```
+    C:\Users\me\Documents\VHD\DevDrive.vhdx
+    ```
+  * VHD の容量を表示
+    ```
+    Get-DiskImage -ImagePath $vhd | Select-Object @{n='FileGB';e={[math]::Round($_.FileSize/1GB)}}, @{n='MaxGB';e={[math]::Round($_.Size/1GB)}}
+    ```
+    結果
+    ```
+    FileGB  MaxGB
+    ------  -----
+    492.00 500.00
+    ```
+  * ドライブごとの空き容量を表示
+    ```
+    Get-Volume | Format-Table DriveLetter, FileSystem, @{n='FreeGB';e={[math]::Round($_.SizeRemaining/1GB)}}
+    ```
+    結果
+    ```
+    DriveLetter FileSystem  FreeGB
+    ----------- ----------  ------
+              X ReFS        380.00
+                NTFS          0.00
+              C NTFS       2060.00
+                FAT32         0.00
+    ```
+  * VHD をアンマウント
+    ```
+    Dismount-DiskImage -ImagePath $vhd
+    結果
+    Attached          : False
+    BlockSize         : 33554432
+    DevicePath        :
+    FileSize          : 528452943872
+    ImagePath         : C:\Users\me\Documents\VHD\DevDrive.vhdx
+    LogicalSectorSize : 512
+    Number            :
+    Size              : 536870912000
+    StorageType       : 3
+    PSComputerName    :
+    ```
+  * diskpart を起動
+    ```
+    diskpart
+    ```
+  * 拡張する VHD を選択
+    ```
+    DISKPART> select vdisk file="C:\Users\me\Documents\VHD\DevDrive.vhdx"
+    ```
+    結果
+    ```
+    DiskPart successfully selected the virtual disk file.
+    ```
+  * 拡張後のサイズを指定(単位: MB)
+    ```
+    DISKPART> expand vdisk maximum=819200
+    ```
+    結果
+    ```
+      100 percent completed
+    DiskPart successfully expanded the virtual disk file.
+    ```
+  * VHD をアタッチ
+    ```
+    DISKPART> attach vdisk
+    ```
+    結果
+    ```
+      100 percent completed
+    DiskPart successfully attached the virtual disk file.
+    ```
+  * diskpart を終了
+    ```
+    DISKPART> exit
+    ```
+  * 拡張可能なパーティションサイズを取得
+    ```
+    $max = (Get-PartitionSupportedSize -DriveLetter X).SizeMax
+    ```
+  * パーティションを拡張
+    ```
+    Resize-Partition -DriveLetter X -Size $max
+    ```
+  * Dev Drive の情報を表示
+    ```
+    Get-Volume -DriveLetter X
+    ```
+    結果
+    ```
+    DriveLetter FriendlyName FileSystemType DriveType HealthStatus OperationalStatus SizeRemaining      Size
+    ----------- ------------ -------------- --------- ------------ ----------------- -------------      ----
+    X           ReFS         ReFS           Fixed     Healthy      OK                    678.57 GB 799.94 GB
+    
+    fsutil devdrv query X:
+    This is a trusted developer volume.
+    
+    Developer volumes are protected by antivirus filter.
+    
+    Filters currently attached to this developer volume:
+        eamonm, WdFilter
+    ```
 
 ### BitLocker
 
